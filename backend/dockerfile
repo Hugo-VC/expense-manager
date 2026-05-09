@@ -1,0 +1,15 @@
+# Imagen base con Maven y Java
+FROM maven:3.9.3-eclipse-temurin-17 AS build
+WORKDIR /app
+
+# Copiar archivos del proyecto y construir
+COPY pom.xml .
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+# Imagen final con solo Java para correr la app
+FROM openjdk:17-jdk-slim
+WORKDIR /app
+COPY --from=build /app/target/expensemanager-0.0.1-SNAPSHOT.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]

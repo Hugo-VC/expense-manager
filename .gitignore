@@ -1,0 +1,54 @@
+# --- Secretos y entorno (nunca subir valores reales) ---
+.env
+.env.*
+!.env.example
+!**/.env.example
+.envrc
+**/.envrc
+*.secret
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+
+# --- Dependencias y artefactos de compilación ---
+**/node_modules/
+**/dist/
+**/target/
+**/out/
+**/.angular/cache/
+
+# --- Logs y temporales ---
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+
+# --- Claves y certificados ---
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# --- Cobertura y reportes ---
+coverage/
+*.lcov
+.nyc_output/
+
+# --- SO ---
+.DS_Store
+Thumbs.db
+
+# --- IDEs (monorepo: además de los .gitignore por carpeta) ---
+**/.idea/
+**/*.iml
+
+# --- Docker (volúmenes locales si se montan en el repo) ---
+**/pgdata/

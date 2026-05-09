@@ -1,0 +1,63 @@
+<app-navbar></app-navbar>
+
+<mat-card class="form-card">
+  <h2 class="title">Añadir transacción</h2>
+
+  <form [formGroup]="expenseForm" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Descripción</mat-label>
+      <input
+        matInput
+        formControlName="description"
+        placeholder="Ej. Compra supermercado" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Cantidad (€)</mat-label>
+      <input
+        matInput
+        formControlName="amount"
+        type="number"
+        placeholder="Ej. -20 o 100" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Fecha</mat-label>
+      <input matInput formControlName="date" type="date" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Tipo</mat-label>
+      <mat-select formControlName="categoryId">
+        <mat-option *ngFor="let cat of categories" [value]="cat.id">
+          {{ cat.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Categoría (opcional)</mat-label>
+      <mat-select
+        formControlName="expenseCategoryId"
+        [disableOptionCentering]="true"
+        >
+        <mat-option [value]="null">Sin categoría</mat-option>
+        <mat-option *ngFor="let cat of expenseCategories" [value]="cat.id">
+          {{ cat.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+
+    <button
+      mat-raised-button
+      color="primary"
+      class="full-width mt-3"
+      type="submit"
+      [disabled]="submitting">
+      {{ submitting ? 'Guardando...' : 'Guardar' }}
+    </button>
+
+    <p class="text-red-600 mt-2" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </form>
+</mat-card>

@@ -1,0 +1,70 @@
+<nav
+  class="navbar navbar-expand-lg border-bottom border-body"
+  [class.navbar-dark]="theme.theme() === 'dark'"
+  [class.bg-dark]="theme.theme() === 'dark'"
+  [class.navbar-light]="theme.theme() === 'light'"
+  [class.bg-light]="theme.theme() === 'light'"
+  [attr.data-bs-theme]="theme.theme()">
+  <span class="navbar-brand px-5">Gestor de Gastos</span>
+
+  <div class="collapse navbar-collapse" id="navbarNavDropdown">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item">
+        <a class="nav-link" [routerLink]="['/dashboard']" routerLinkActive="active">Inicio</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" [routerLink]="['/expenses/list']" routerLinkActive="active"
+          >Mis transacciones</a
+        >
+      </li>
+
+      <li class="nav-item dropdown">
+        <a
+          class="nav-link dropdown-toggle"
+          href="#"
+          role="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false">
+          Mi perfil
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li>
+            <button class="dropdown-item" type="button" (click)="toggleTheme()">
+              @if (theme.theme() === 'dark') {
+                Modo claro
+              } @else {
+                Modo oscuro
+              }
+            </button>
+          </li>
+          <li>
+            <button class="dropdown-item" type="button" (click)="openProfileDialog()">
+              Editar datos de usuario
+            </button>
+          </li>
+          <li>
+            <button class="dropdown-item" type="button" (click)="confirmResetTransactions()">
+              Borrar todas las transacciones
+            </button>
+          </li>
+          <li>
+            <button
+              class="dropdown-item text-danger"
+              type="button"
+              (click)="confirmDeleteAccount()">
+              Eliminar cuenta
+            </button>
+          </li>
+          <li><hr class="dropdown-divider" /></li>
+          <li>
+            <button class="dropdown-item text-danger" type="button" (click)="logout()">
+              Cerrar sesión
+            </button>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>

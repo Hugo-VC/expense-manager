@@ -1,0 +1,33 @@
+<mat-card class="register-card">
+  <h2>Registro</h2>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="name" type="text" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Contraseña</mat-label>
+      <input matInput formControlName="password" type="password" required />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" class="full-width" type="submit">
+      Registrarse
+    </button>
+
+    <mat-card *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </mat-card>
+  </form>
+
+  <p>
+    ¿Ya tienes cuenta?
+    <a routerLink="/login"> Iniciar sesión</a>
+  </p>
+</mat-card>

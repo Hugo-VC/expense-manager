@@ -1,0 +1,186 @@
+<app-navbar></app-navbar>
+
+<div class="transactions-page-header">
+  <h2 class="titulo-principal transactions-title">Mis transacciones</h2>
+  <div class="transactions-header-actions" *ngIf="transactions.length > 0">
+    <button
+      mat-icon-button
+      type="button"
+      class="transactions-action-btn"
+      (click)="downloadTransactionsExcel()"
+      [disabled]="listExcelLoading"
+      aria-label="Exportar transacciones a Excel">
+      <mat-icon>table_chart</mat-icon>
+    </button>
+    <button
+      mat-icon-button
+      type="button"
+      class="transactions-action-btn"
+      (click)="downloadTransactionsPdf()"
+      [disabled]="listPdfLoading"
+      aria-label="Descargar listado de transacciones en PDF">
+      <mat-icon>download</mat-icon>
+    </button>
+  </div>
+</div>
+
+<!-- Si no hay transacciones -->
+<div *ngIf="noTransactions" class="no-transacciones-container">
+  <mat-card class="no-transacciones-card">
+    
+    <div class="no-transacciones-icon">
+      <!-- Icono -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" fill="currentColor" class="bi bi-send-plus" viewBox="0 0 16 16">
+        <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855a.75.75 0 0 0-.124 1.329l4.995 3.178 1.531 2.406a.5.5 0 0 0 .844-.536L6.637 10.07l7.494-7.494-1.895 4.738a.5.5 0 1 0 .928.372zm-2.54 1.183L5.93 9.363 1.591 6.602z"/>
+        <path d="M16 12.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0m-3.5-2a.5.5 0 0 0-.5.5v1h-1a.5.5 0 0 0 0 1h1v1a.5.5 0 0 0 1 0v-1h1a.5.5 0 0 0 0-1h-1v-1a.5.5 0 0 0-.5-.5"/>
+      </svg>
+    </div>
+
+    <h3>No tienes transacciones todavía</h3>
+    <p>Empieza añadiendo tus primeros ingresos o gastos.</p>
+
+    <button
+      type="button"
+      class="btn btn-secondary btn-large"
+      (click)="openExpenseForm()">
+      Añadir transacción
+    </button>
+
+  </mat-card>
+</div>
+
+
+<!-- Si hay transacciones -->
+<div *ngIf="!noTransactions" class="transacciones-container">
+
+  <!-- 🔍 Buscador y añadir transaccion -->
+  <div class="buscador-container">
+    <!-- ➕ Botón añadir -->
+    <button
+      type="button"
+      class="btn btn-secondary btn-add boton_anadir"
+      (click)="openExpenseForm()">
+      Añadir
+    </button>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Buscar transacción</mat-label>
+      <input
+        matInput
+        placeholder="Descripción o categoría"
+        [(ngModel)]="searchQuery"
+        (keyup)="applyFilter()"
+      />
+      <button
+        mat-icon-button
+        *ngIf="searchQuery"
+        matSuffix
+        (click)="searchQuery=''; applyFilter()"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="ordenador">
+      <mat-label>Ordenar por</mat-label>
+      <mat-select [(value)]="orderBy" (selectionChange)="applySorting()">
+        <mat-option value="dateDesc">Más recientes</mat-option>
+        <mat-option value="dateAsc">Más antiguas</mat-option>
+        <mat-option value="amountDesc">Mayor cantidad</mat-option>
+        <mat-option value="amountAsc">Menor cantidad</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+  </div>
+
+  <!-- 🧾 Lista de transacciones en tarjetas -->
+  <div class="lista-transacciones">
+    <mat-card *ngFor="let t of paginatedData" class="transaccion-card" [ngClass]="{
+      'gasto': t.category?.id === 1,
+      'ingreso': t.category?.id === 2
+    }">
+      <div class="transaccion-header">
+        <h3>{{ t.description }}</h3>
+        <span class="cantidad" [ngClass]="{
+          'positivo': t.category?.id === 2,
+          'negativo': t.category?.id === 1
+        }">
+          {{ t.amount | currency:'EUR':'symbol' }}
+        </span>
+      </div>
+      <p class="categoria">{{ t.category?.name }}</p>
+      <p class="fecha">{{ t.date | date:'dd/MM/yyyy' }}</p>
+
+      <div class="acciones">
+        <button type="button" mat-stroked-button color="primary" (click)="openEditForm(t)">
+          Editar
+        </button>
+        <button type="button" mat-stroked-button color="warn" (click)="deleteExpense(t.id ?? 0)">
+          Eliminar
+        </button>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- ✅ Paginador solo si hay más de 6 resultados (tras buscar / ordenar) -->
+  <div class="paginator-container" *ngIf="dataSource.filteredData.length > 6">
+    <mat-paginator
+      [length]="dataSource.filteredData.length"
+      [pageSize]="6"
+      [pageSizeOptions]="[6]"
+      showFirstLastButtons
+      (page)="onPageChange($event)">
+    </mat-paginator>
+
+  </div>
+</div>
+
+<!-- ✏️ Modal de edición -->
+<div class="edit-modal" *ngIf="editingTransaction">
+  <div class="modal-overlay" (click)="closeEditForm()"></div>
+
+  <div class="modal-content">
+    <h3 class="text-center">Editar transacción</h3>
+
+    <form [formGroup]="editForm" (ngSubmit)="updateExpense()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Descripción</mat-label>
+        <input matInput formControlName="description" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Cantidad</mat-label>
+        <input matInput formControlName="amount" type="number" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Fecha</mat-label>
+        <input matInput formControlName="date" type="date" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Tipo</mat-label>
+        <mat-select formControlName="categoryId">
+          <mat-option *ngFor="let cat of categories" [value]="cat.id">
+            {{ cat.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Categoría (opcional)</mat-label>
+        <mat-select formControlName="expenseCategoryId" [disableOptionCentering]="true">
+          <mat-option [value]="null">Sin categoría</mat-option>
+          <mat-option *ngFor="let cat of editExpenseCategories" [value]="cat.id">
+            {{ cat.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="botones-edicion">
+        <button type="submit" mat-flat-button color="primary">Guardar</button>
+        <button type="button" mat-stroked-button color="warn" (click)="closeEditForm()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

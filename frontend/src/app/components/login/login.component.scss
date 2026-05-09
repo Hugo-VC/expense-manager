@@ -1,0 +1,33 @@
+.login-card {
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.error-message {
+  color: #ff3b30;
+  background: #ffeaea;
+  padding: 10px;
+  margin-top: 15px;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.title {
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.register-link {
+  color: #1976d2;
+  text-decoration: underline;
+  cursor: pointer;
+}

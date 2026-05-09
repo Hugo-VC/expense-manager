@@ -1,0 +1,44 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: pg-expense-manager
+    env_file:
+      - .env
+    ports:
+      - "5432:5432"  
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend-network
+
+  backend:
+    build:
+      context: ./  
+    container_name: expense-manager-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    networks:
+      - backend-network
+
+  adminer:
+    image: adminer
+    container_name: expense-manager-adminer
+    ports:
+      - "8081:8080"  
+    depends_on:
+      - postgres
+    networks:
+      - backend-network
+
+volumes:
+  pgdata:
+
+networks:
+  backend-network:
+    driver: bridge

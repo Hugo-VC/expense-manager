@@ -1,0 +1,135 @@
+<div class="stats-embedded">
+  <h2 class="text-center mb-6">Indicadores</h2>
+
+  <p class="stats-hint text-center">
+    Los promedios usan todas tus transacciones de gasto, entre la primera y la última fecha registrada.
+  </p>
+
+  <div class="stat-cards-grid">
+    <mat-card class="p-4 bg-red-50 stat-card">
+      <h3>Gasto medio diario</h3>
+      <p class="stat-value gasto" *ngIf="stats?.avgDailyExpense != null">
+        {{ stats?.avgDailyExpense | currency:'EUR':'symbol':'1.2-2' }}
+      </p>
+      <p class="stat-empty" *ngIf="stats?.avgDailyExpense == null">—</p>
+    </mat-card>
+
+    <mat-card class="p-4 bg-red-50 stat-card">
+      <h3>Gasto medio mensual</h3>
+      <p class="stat-value gasto" *ngIf="stats?.avgMonthlyExpense != null">
+        {{ stats?.avgMonthlyExpense | currency:'EUR':'symbol':'1.2-2' }}
+      </p>
+      <p class="stat-empty" *ngIf="stats?.avgMonthlyExpense == null">—</p>
+    </mat-card>
+
+    <mat-card class="p-4 bg-red-50 stat-card">
+      <h3>Mayor gasto individual</h3>
+      <ng-container *ngIf="stats?.largestGasto as lg">
+        <p class="stat-value gasto">{{ lg.amount | currency:'EUR':'symbol':'1.2-2' }}</p>
+        <p class="stat-detail">{{ lg.description }}</p>
+        <p class="stat-date">{{ lg.date | date:'dd/MM/yyyy' }}</p>
+      </ng-container>
+      <p class="stat-empty" *ngIf="!stats?.largestGasto">—</p>
+    </mat-card>
+
+    <mat-card class="p-4 bg-red-50 stat-card">
+      <h3>Mes con más gasto</h3>
+      <ng-container *ngIf="stats?.monthMaxGasto as mg">
+        <p class="stat-value gasto">{{ mg.total | currency:'EUR':'symbol':'1.2-2' }}</p>
+        <p class="stat-detail">{{ mg.label }}</p>
+      </ng-container>
+      <p class="stat-empty" *ngIf="!stats?.monthMaxGasto">—</p>
+    </mat-card>
+
+    <mat-card class="p-4 bg-blue-50 stat-card">
+      <h3>Mes con más ingresos</h3>
+      <ng-container *ngIf="stats?.monthMaxIngreso as mi">
+        <p class="stat-value ingreso">{{ mi.total | currency:'EUR':'symbol':'1.2-2' }}</p>
+        <p class="stat-detail">{{ mi.label }}</p>
+      </ng-container>
+      <p class="stat-empty" *ngIf="!stats?.monthMaxIngreso">—</p>
+    </mat-card>
+  </div>
+
+  <mat-card class="p-4 line-chart-card">
+    <h3 class="line-chart-heading text-center">Evolución gastos e ingresos</h3>
+
+    <div class="line-mode-toggle">
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.active]="lineMode === 'year'"
+        (click)="setLineMode('year')">
+        Por año (meses del año)
+      </button>
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.active]="lineMode === 'month'"
+        (click)="setLineMode('month')">
+        Por mes (días del mes)
+      </button>
+    </div>
+
+    <div class="line-controls" *ngIf="lineMode === 'year'">
+      <label class="line-control-label">
+        <span>Año</span>
+        <input
+          type="number"
+          class="line-input"
+          min="1990"
+          max="2100"
+          [ngModel]="selectedYear"
+          (ngModelChange)="onLineYearChange($event)"
+          name="lineYear"
+        />
+      </label>
+    </div>
+
+    <div class="line-controls" *ngIf="lineMode === 'month'">
+      <label class="line-control-label">
+        <span>Mes</span>
+        <input
+          type="month"
+          class="line-input"
+          [(ngModel)]="selectedYearMonth"
+          (ngModelChange)="onLineMonthPickerChange()"
+          name="lineYearMonth"
+        />
+      </label>
+    </div>
+
+    <div class="line-chart-wrap">
+      <canvas #lineCanvas></canvas>
+    </div>
+  </mat-card>
+
+  <mat-card class="p-4 period-card">
+    <h3 class="period-title">Gasto total en un periodo</h3>
+    <div class="period-row">
+      <label class="period-label">
+        <span>Desde</span>
+        <input
+          type="date"
+          name="periodFrom"
+          [(ngModel)]="periodFrom"
+          (ngModelChange)="onPeriodChange()"
+          class="period-input"
+        />
+      </label>
+      <label class="period-label">
+        <span>Hasta</span>
+        <input
+          type="date"
+          name="periodTo"
+          [(ngModel)]="periodTo"
+          (ngModelChange)="onPeriodChange()"
+          class="period-input"
+        />
+      </label>
+    </div>
+    <p class="period-total gasto">
+      {{ (stats?.periodGastoTotal ?? 0) | currency:'EUR':'symbol':'1.2-2' }}
+    </p>
+  </mat-card>
+</div>

@@ -1,0 +1,52 @@
+<mat-card class="login-card">
+  <h2 class="title">Iniciar sesión</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <!-- Campo Email -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" required />
+      <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+        El correo es obligatorio.
+      </mat-error>
+      <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+        Introduce un correo válido.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Contraseña -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Contraseña</mat-label>
+      <input matInput formControlName="password" type="password" required />
+      <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+        La contraseña es obligatoria.
+      </mat-error>
+      <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+        La contraseña debe tener al menos 4 caracteres.
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Botón -->
+    <button
+      mat-raised-button
+      color="primary"
+      class="full-width"
+      type="submit"
+    >
+      Iniciar sesión
+    </button>
+
+    <!-- Mensaje de error del backend -->
+    <mat-card *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </mat-card>
+  </form>
+  
+  <!-- Enlace a registro -->
+  <p>
+    ¿No tienes cuenta?
+    <a routerLink="/register" class="register-link">Regístrate aquí</a>
+  </p>
+
+
+</mat-card>

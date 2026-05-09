@@ -1,0 +1,72 @@
+<div class="summary-header mb-6">
+  <h2 class="summary-title">Resumen financiero</h2>
+  <div class="summary-header-actions" *ngIf="dataLoaded && transactions.length > 0">
+    <button
+      mat-icon-button
+      type="button"
+      class="summary-action-btn"
+      (click)="downloadExcel()"
+      [disabled]="excelLoading"
+      aria-label="Exportar informe del dashboard a Excel">
+      <mat-icon>table_chart</mat-icon>
+    </button>
+    <button
+      mat-icon-button
+      type="button"
+      class="summary-action-btn"
+      (click)="downloadPdf()"
+      [disabled]="pdfLoading"
+      aria-label="Descargar informe PDF">
+      <mat-icon>download</mat-icon>
+    </button>
+  </div>
+</div>
+
+<p *ngIf="dataLoaded && transactions.length === 0" class="summary-empty-message">
+  No tienes transacciones todavía.
+</p>
+
+<div class="grid grid-cols-3 gap-4" *ngIf="dataLoaded && transactions.length > 0">
+  <mat-card class="p-4 bg-blue-50">
+    <h3>Ingresos</h3>
+    <p class="text-2xl font-semibold ingreso">
+      {{ totalIncome | currency:'EUR':'symbol' }}
+    </p>
+  </mat-card>
+
+  <mat-card class="p-4 bg-red-50">
+    <h3>Gastos</h3>
+    <p class="text-2xl font-semibold gasto">
+      {{ totalExpense | currency:'EUR':'symbol' }}
+    </p>
+  </mat-card>
+
+  <mat-card class="p-4 bg-blue-50 flex flex-col items-center">
+    <h3>Balance</h3>
+
+    <div class="balance-container">
+      <mat-icon
+        *ngIf="balance !== 0"
+        class="balance-icon"
+        [ngClass]="{
+          'ingreso': balance > 0,
+          'gasto': balance < 0,
+          'animate-up': balance > 0,
+          'animate-down': balance < 0
+        }"
+      >
+        {{ balance > 0 ? 'arrow_upward' : 'arrow_downward' }}
+      </mat-icon>
+
+      <p
+        class="balance-value"
+        [ngClass]="{
+          'ingreso': balance > 0,
+          'gasto': balance < 0
+        }"
+      >
+        {{ balance | currency:'EUR':'symbol' }}
+      </p>
+    </div>
+  </mat-card>
+</div>

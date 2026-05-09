@@ -1,0 +1,12 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard-container">
+  <div>
+    <div class="list-section">
+      <app-expense-summary
+        (hasTransactionsChange)="onHasTransactionsChange($event)"></app-expense-summary>
+    </div>
+
+    <app-expense-charts *ngIf="hasTransactions"></app-expense-charts>
+  </div>
+</div>

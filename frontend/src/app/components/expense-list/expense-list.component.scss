@@ -1,0 +1,322 @@
+.transactions-page-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  margin: 1.5rem auto;
+  max-width: 900px;
+  padding: 0 1rem;
+}
+
+.transactions-title {
+  margin: 0;
+  width: 100%;
+}
+
+.transactions-header-actions {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.transactions-action-btn {
+  color: #374151;
+}
+
+.transactions-action-btn[disabled] {
+  opacity: 0.5;
+}
+
+.titulo-principal {
+  text-align: center;
+  color: #333;
+  margin: 1.5rem 0;
+  font-weight: 600;
+}
+
+.transactions-page-header .titulo-principal {
+  margin: 0;
+}
+
+.no-transacciones-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.no-transacciones-card {
+  width: 90%;            /* 👈 casi todo el ancho */
+  max-width: 900px;      /* 👈 no se hace gigante en pantallas grandes */
+  padding: 3rem 2rem;
+  text-align: center;
+  border-radius: 16px;
+}
+
+.no-transacciones-icon {
+  color: #6b7280;        /* gris elegante */
+  margin-bottom: 1rem;
+}
+
+.no-transacciones-card h3 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.no-transacciones-card p {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.btn-large {
+  min-width: 220px;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+}
+
+
+/* 📦 Contenedor general */
+.transacciones-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 900px;
+  padding: 0 1rem;
+}
+
+/* 🔍 Buscador */
+.buscador-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.buscador-container mat-form-field {
+  width: 60%;
+}
+
+/* 🧾 Tarjetas de transacciones */
+.lista-transacciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.transaccion-card {
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaccion-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+}
+
+.transaccion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.transaccion-header h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.cantidad {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.cantidad.positivo {
+  color: #16a34a; /* verde */
+}
+
+.cantidad.negativo {
+  color: #dc2626; /* rojo */
+}
+
+.categoria {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.fecha {
+  font-size: 0.85rem;
+  color: #777;
+  margin-bottom: 0.8rem;
+}
+
+/* 🎨 Diferenciar gasto e ingreso */
+.transaccion-card.gasto {
+  border-left: 4px solid #dc2626;
+}
+
+.transaccion-card.ingreso {
+  border-left: 4px solid #16a34a;
+}
+
+/* 🧭 Acciones */
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+/* 🗓 Paginador */
+.paginator-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* ❌ Estado sin transacciones */
+.no-transacciones-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.no-transacciones-card {
+  padding: 2rem;
+  text-align: center;
+  max-width: 400px;
+}
+
+/* ✏️ Modal */
+.edit-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2000;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  z-index: 2100;
+  background: #fff;
+  max-width: 400px;
+  margin: 10% auto;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* ==========================
+   MODO OSCURO
+   ========================== */
+:host-context(html[data-bs-theme='dark']) {
+  /* Iconos export (Excel/PDF) */
+  .transactions-action-btn {
+    color: #ffffff;
+  }
+
+  /* Título */
+  .titulo-principal {
+    color: #e9ecef;
+  }
+
+  /* Buscador / inputs */
+  .buscador-container {
+    color: #e9ecef;
+  }
+
+  /* Tarjetas */
+  .transaccion-card {
+    background: #2b3035;
+    color: #e9ecef;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .transaccion-header h3 {
+    color: #f8f9fa;
+  }
+
+  .categoria {
+    color: #ced4da;
+  }
+
+  .fecha {
+    color: #adb5bd;
+  }
+
+  /* Estado sin transacciones */
+  .no-transacciones-icon {
+    color: #adb5bd;
+  }
+
+  .no-transacciones-card p {
+    color: #adb5bd;
+  }
+
+  /* Modal edición */
+  .modal-content {
+    background: #2b3035;
+    color: #e9ecef;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.botones-edicion {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.buscador-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap:3rem;
+  margin-bottom: 1.5rem;
+}
+
+.buscador {
+  width: 18rem;
+}
+
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 56px; // mismo alto que el mat-form-field
+  border-radius: 8px;
+  margin-right: 2rem;
+}
+
+.ordenador {
+  width: 180px;
+  margin-left: 1rem;
+}
+
+.boton_anadir {
+  padding-left: 40px;
+  padding-right: 40px;
+}

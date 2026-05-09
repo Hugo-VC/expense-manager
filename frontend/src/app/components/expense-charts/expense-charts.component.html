@@ -1,0 +1,38 @@
+<div class="list-section charts-panel">
+  <app-expense-statistics></app-expense-statistics>
+
+  <div class="charts-only-block">
+    <h2 class="text-center mb-6">Estadísticas</h2>
+
+    <div class="chart-toggle">
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.active]="selectedTipoId === 1"
+        (click)="setTipo(1)">
+        Gastos por categoría
+      </button>
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.active]="selectedTipoId === 2"
+        (click)="setTipo(2)">
+        Ingresos por categoría
+      </button>
+    </div>
+
+    <div class="charts-section">
+      <mat-card class="chart-mat-card">
+        <div class="chart-wrap">
+          <canvas #barCanvas></canvas>
+        </div>
+      </mat-card>
+
+      <mat-card class="chart-mat-card">
+        <div class="chart-wrap">
+          <canvas #pieCanvas></canvas>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</div>

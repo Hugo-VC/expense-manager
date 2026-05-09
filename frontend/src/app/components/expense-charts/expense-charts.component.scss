@@ -1,0 +1,71 @@
+.list-section {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.charts-panel {
+  margin-top: 20px;
+}
+
+.charts-only-block {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  color: #333;
+  font-weight: 400;
+}
+
+.chart-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 1rem;
+  flex-wrap: wrap;
+}
+
+.toggle-btn {
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: #374151;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.toggle-btn:hover {
+  background: #f3f4f6;
+}
+
+.toggle-btn.active {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+  box-shadow: 0 2px 5px rgba(37, 99, 235, 0.12);
+}
+
+.charts-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.chart-mat-card {
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+}
+
+.chart-wrap {
+  height: 320px;
+}

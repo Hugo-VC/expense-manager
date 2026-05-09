@@ -1,0 +1,148 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+html[data-bs-theme='dark'] body {
+  color-scheme: dark;
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+}
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Asegura que los overlays de Angular Material (mat-select, etc.) queden por encima de modales custom */
+.cdk-overlay-container,
+.cdk-global-overlay-wrapper {
+  z-index: 5000 !important;
+}
+
+/* Tema oscuro: paneles y textos que usan fondos fijos claros */
+html[data-bs-theme='dark'] {
+  .list-section {
+    background: #2b3035 !important;
+    color: #dee2e6;
+  }
+
+  .titulo-principal {
+    color: #e9ecef !important;
+  }
+
+  .charts-only-block {
+    border-top-color: #495057 !important;
+  }
+
+  h2 {
+    color: #e9ecef !important;
+  }
+
+  .transactions-action-btn {
+    color: #adb5bd !important;
+  }
+
+  /* Angular Material (inputs/select) legibles en modo oscuro */
+  .mat-mdc-form-field,
+  .mat-mdc-select,
+  .mat-mdc-input-element {
+    color: #f8f9fa;
+  }
+
+  .mat-mdc-form-field .mdc-floating-label {
+    color: #ced4da !important;
+  }
+
+  .mat-mdc-form-field .mdc-notched-outline__leading,
+  .mat-mdc-form-field .mdc-notched-outline__notch,
+  .mat-mdc-form-field .mdc-notched-outline__trailing {
+    border-color: #495057 !important;
+  }
+
+  .mat-mdc-select-arrow {
+    color: #ced4da !important;
+  }
+
+  .summary-title {
+    color: #e9ecef !important;
+  }
+
+  .summary-empty-message {
+    color: #adb5bd !important;
+  }
+
+  .summary-action-btn {
+    color: #ffffff !important;
+  }
+
+  .stats-hint {
+    color: #adb5bd !important;
+  }
+
+  .stat-detail,
+  .stat-date {
+    color: #dee2e6 !important;
+  }
+
+  h3 {
+    color: #e9ecef !important;
+  }
+
+  .period-label,
+  .line-control-label {
+    color: #ced4da !important;
+  }
+
+  .period-input,
+  .line-input {
+    border-color: #495057 !important;
+    background: #212529 !important;
+    color: #f8f9fa !important;
+    color-scheme: dark;
+  }
+
+  .toggle-btn {
+    border-color: #495057 !important;
+    background: #212529 !important;
+    color: #f8f9fa !important;
+  }
+
+  .toggle-btn:hover {
+    background: #343a40 !important;
+  }
+
+  .toggle-btn.active {
+    border-color: #93c5fd !important;
+    background: rgba(37, 99, 235, 0.18) !important;
+    color: #dbeafe !important;
+  }
+}
