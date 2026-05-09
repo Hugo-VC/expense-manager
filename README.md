@@ -43,7 +43,7 @@ Aplicación full‑stack para **registrar ingresos y gastos**, consultar tu hist
 
 El backend lee credenciales y el secreto JWT desde **variables de entorno** (ver `backend/src/main/resources/application.properties` y `backend/docker-compose.yml`).
 
-1. Copia el ejemplo y créalo como `.env` **solo en tu máquina** (no se sube a Git):
+1. Copia el ejemplo y créalo como `.env` **solo en tu máquina**:
 
 ```bash
 cd backend
@@ -167,14 +167,3 @@ mvn -DskipTests package
 ## Licencia
 
 Proyecto educativo / personal.
-
----
-
-## Checklist antes del primer `git push`
-
-- [ ] `backend/.env` existe solo en local y **`git status` no lo lista** como archivo nuevo a commitear.
-- [ ] `git check-ignore -v backend/.env` confirma que está ignorado.
-- [ ] No hay `git add -f` sobre `.env`, `node_modules`, `dist` ni `target`.
-- [ ] Secretos rotados si alguna vez se subieron por error a un remoto.
-- [ ] (Opcional) Ejecutar [GitHub Secret scanning](https://docs.github.com/code-security/secret-scanning) en el repo una vez creado.
-
