@@ -14,7 +14,11 @@
 
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>Contraseña</mat-label>
-      <input matInput formControlName="password" type="password" required />
+      <input matInput formControlName="password" type="password" autocomplete="new-password" required />
+      <mat-hint>Al menos 8 caracteres y hasta 72 bytes.</mat-hint>
+      <mat-error *ngIf="registerForm.get('password')?.hasError('minlength')">
+        La contraseña debe tener al menos 8 caracteres.
+      </mat-error>
     </mat-form-field>
 
     <button mat-raised-button color="primary" class="full-width" type="submit">

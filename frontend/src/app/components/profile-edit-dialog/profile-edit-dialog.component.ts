@@ -56,6 +56,10 @@ import { UserService, UserProfile } from '../../services/user.service';
           type="password"
           formControlName="newPassword"
           autocomplete="new-password" />
+        <mat-hint>Al menos 8 caracteres y hasta 72 bytes.</mat-hint>
+        @if (form.controls.newPassword.hasError('minlength')) {
+          <mat-error>La contraseña debe tener al menos 8 caracteres.</mat-error>
+        }
       </mat-form-field>
       </form>
     </mat-dialog-content>
@@ -105,7 +109,7 @@ export class ProfileEditDialogComponent implements OnInit {
     name: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     currentPassword: [''],
-    newPassword: ['']
+    newPassword: ['', Validators.minLength(8)]
   });
 
   ngOnInit(): void {

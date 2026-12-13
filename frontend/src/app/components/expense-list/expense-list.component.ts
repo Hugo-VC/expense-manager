@@ -173,10 +173,10 @@ export class ExpenseListComponent implements OnInit, AfterViewInit {
       });
   }
 
-  downloadTransactionsExcel(): void {
+  async downloadTransactionsExcel(): Promise<void> {
     this.listExcelLoading = true;
     try {
-      this.excelExport.exportTransactions(this.transactions);
+      await this.excelExport.exportTransactions(this.transactions);
     } catch (err) {
       console.error('Error al exportar a Excel:', err);
     } finally {

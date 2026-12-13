@@ -22,10 +22,6 @@ public class ExpenseService {
         this.expenseCategoryRepository = expenseCategoryRepository;
     }
 
-    public List<Expense> getAll() {
-        return repository.findAll();
-    }
-
     // Obtener gastos de un usuario
     public List<Expense> getByUser(User user) {
         List<Expense> expenses = repository.findByUser(user);
@@ -35,23 +31,6 @@ public class ExpenseService {
 
     public Expense save(Expense expense) {
         return repository.save(expense);
-    }
-
-    public void delete(Long id) {
-        repository.deleteById(id);
-    }
-
-    public Expense getById(Long id) {
-    return repository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Gasto no encontrado"));
-    }
-
-    public void deleteExpense(Long id) {
-        if (!repository.existsById(id)) {
-            throw new RuntimeException("La transacción con ID " + id + " no existe.");
-        }
-
-        repository.deleteById(id);
     }
 
     public List<ExpenseCategory> getAllExpenseCategories() {

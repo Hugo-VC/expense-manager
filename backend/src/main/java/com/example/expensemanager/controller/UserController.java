@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 import java.util.Optional;
 
-@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -57,6 +56,11 @@ public class UserController {
 
         boolean passwordChange = body.getNewPassword() != null && !body.getNewPassword().isBlank();
 
+        if (passwordChange && !PasswordHasher.validNewPassword(body.getNewPassword())) {
+            return ResponseEntity.badRequest().body(Map.of("message",
+                    "La contraseña debe tener al menos 8 caracteres y hasta 72 bytes."));
+        }
+
         if (emailChange || passwordChange) {
             String current = body.getCurrentPassword();
             if (current == null || !PasswordHasher.passwordMatches(current, user.getPassword())) {
@@ -76,7 +80,7 @@ public class UserController {
         }
 
         if (passwordChange) {
-            user.setPassword(PasswordHasher.md5Hex(body.getNewPassword()));
+            user.setPassword(PasswordHasher.encode(body.getNewPassword()));
         }
 
         userRepository.save(user);

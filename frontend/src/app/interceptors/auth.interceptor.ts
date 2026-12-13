@@ -6,7 +6,7 @@ export const authInterceptor: HttpInterceptorFn =
     const token =
       typeof localStorage !== 'undefined' ? localStorage.getItem('token') : null;
 
-    if (token) {
+    if (token && req.url.startsWith('/api/')) {
       const cloned = req.clone({
         setHeaders: { Authorization: `Bearer ${token}` }
       });

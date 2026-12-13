@@ -1,6 +1,7 @@
 package com.example.expensemanager.model;
 
 import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -89,6 +90,7 @@ public class Expense {
         this.category = category;
     }
 
+    @JsonIgnore
     public User getUser() {
         return user;
     }

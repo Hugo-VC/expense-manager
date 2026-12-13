@@ -36,13 +36,11 @@ export class RegisterComponent {
     this.registerForm = this.fb.group({
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required]
+      password: ['', [Validators.required, Validators.minLength(8)]]
     });
   }
 
   onSubmit() {
-    console.log(this.registerForm.value);
-
     if (this.registerForm.invalid) return;
 
     const { name, email, password } = this.registerForm.value;

@@ -19,7 +19,7 @@ export interface UpdateUserPayload {
   providedIn: 'root'
 })
 export class UserService {
-  private readonly baseUrl = 'http://localhost:8080/api/users';
+  private readonly baseUrl = '/api/users';
 
   constructor(private http: HttpClient) {}
 
@@ -37,7 +37,7 @@ export class UserService {
 
   resetMyTransactions(): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(
-      'http://localhost:8080/api/expenses/reset',
+      '/api/expenses/reset',
       {}
     );
   }

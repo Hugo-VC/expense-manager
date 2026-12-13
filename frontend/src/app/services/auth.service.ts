@@ -6,20 +6,19 @@ import { catchError, map, Observable, throwError, tap } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:8080/api/auth';
-  private tokenKey = 'authToken';
+  private apiUrl = '/api/auth';
+  private tokenKey = 'token';
 
   constructor(private http: HttpClient) {}
 
   login(email: string, password: string) {
-    return this.http.post<{token: string}>('http://localhost:8080/api/auth/login', { email, password })
+    return this.http.post<{token: string}>(`${this.apiUrl}/login`, { email, password })
       .pipe(
         tap(response => {
           if (response.token) {
             if (typeof localStorage !== 'undefined') {
               localStorage.setItem('token', response.token);
             }
-            console.log('Token guardado en localStorage:', response.token);
           }
         })
       );

@@ -37,7 +37,7 @@ export class LoginComponent {
     // ✅ Validaciones reactivas
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(4)]]
+      password: ['', Validators.required]
     });
   }
 
@@ -59,7 +59,8 @@ export class LoginComponent {
       },
       error: (err) => {
         console.error('❌ Error en login:', err);
-        this.errorMessage = err.error || 'Credenciales inválidas.';
+        this.errorMessage = err?.error?.message ||
+          (typeof err?.error === 'string' ? err.error : 'Credenciales inválidas.');
       }
     });
   }

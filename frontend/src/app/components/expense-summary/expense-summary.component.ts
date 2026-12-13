@@ -52,7 +52,6 @@ export class ExpenseSummaryComponent implements OnInit {
     this.expenseService.getMyExpenses().subscribe({
       next: (res) => {
         this.transactions = res.expenses || [];
-        console.log('Datos recibidos del backend: ', res);
         this.calculateTotals(); // ✅ calcular totales aquí
         this.finishLoad();
       },

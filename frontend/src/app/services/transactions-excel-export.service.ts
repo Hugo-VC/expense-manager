@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import * as XLSX from 'xlsx';
+import ExcelJS from 'exceljs';
 import { Expense } from '../models/expense.model';
 import { parseExpenseDate } from '../utils/expense-statistics.utils';
 
 @Injectable({ providedIn: 'root' })
 export class TransactionsExcelExportService {
   /** Exporta todas las transacciones a un .xlsx (mismas columnas que el PDF de listado). */
-  exportTransactions(expenses: Expense[]): void {
+  async exportTransactions(expenses: Expense[]): Promise<void> {
     const sorted = [...expenses].sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
     );
@@ -23,11 +23,25 @@ export class TransactionsExcelExportService {
       };
     });
 
-    const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ Fecha: '', Tipo: '', Categoría: '', Descripción: 'Sin transacciones', Importe: '' }]);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Transacciones');
-
-    const name = `mis-transacciones-${new Date().toISOString().slice(0, 10)}.xlsx`;
-    XLSX.writeFile(wb, name);
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet('Transacciones');
+    sheet.columns = [
+      { header: 'Fecha', key: 'Fecha', width: 15 },
+      { header: 'Tipo', key: 'Tipo', width: 15 },
+      { header: 'Categoría', key: 'Categoría', width: 24 },
+      { header: 'Descripción', key: 'Descripción', width: 40 },
+      { header: 'Importe', key: 'Importe', width: 15 },
+    ];
+    sheet.addRows(rows.length ? rows : [{ Fecha: '', Tipo: '', Categoría: '', Descripción: 'Sin transacciones', Importe: '' }]);
+    const buffer = await workbook.xlsx.writeBuffer();
+    const blob = new Blob([buffer], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `mis-transacciones-${new Date().toISOString().slice(0, 10)}.xlsx`;
+    link.click();
+    URL.revokeObjectURL(url);
   }
 }

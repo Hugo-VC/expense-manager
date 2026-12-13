@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/expenses")
 public class ExpenseController {
@@ -34,8 +33,8 @@ public class ExpenseController {
     }
 
     @GetMapping
-    public List<Expense> getAll() {
-        return service.getAll();
+    public List<Expense> getAll(HttpServletRequest request) {
+        return expenseRepository.findByUserId(Long.valueOf(request.getAttribute("userId").toString()));
     }
 
     // ✅ Obtener gastos del usuario logueado
@@ -125,6 +124,7 @@ public class ExpenseController {
             );
         }
 
+        expense.setId(null);
         Expense savedExpense = service.save(expense);
 
         return ResponseEntity.ok(Map.of(
@@ -135,14 +135,21 @@ public class ExpenseController {
 
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteExpense(@PathVariable Long id) {
-        service.deleteExpense(id);
+    public ResponseEntity<Void> deleteExpense(@PathVariable Long id, HttpServletRequest request) {
+        Long userId = Long.valueOf(request.getAttribute("userId").toString());
+        Optional<Expense> expense = expenseRepository.findByIdAndUserId(id, userId);
+        if (expense.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        expenseRepository.delete(expense.get());
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Expense> updateExpense(@PathVariable Long id, @RequestBody Expense expenseDetails) {
-        Optional<Expense> expenseOptional = expenseRepository.findById(id);
+    public ResponseEntity<Expense> updateExpense(@PathVariable Long id, @RequestBody Expense expenseDetails,
+                                                HttpServletRequest request) {
+        Long userId = Long.valueOf(request.getAttribute("userId").toString());
+        Optional<Expense> expenseOptional = expenseRepository.findByIdAndUserId(id, userId);
 
         if (!expenseOptional.isPresent()) {
             return ResponseEntity.notFound().build();

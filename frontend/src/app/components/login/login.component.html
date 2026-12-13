@@ -21,9 +21,6 @@
       <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
         La contraseña es obligatoria.
       </mat-error>
-      <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
-        La contraseña debe tener al menos 4 caracteres.
-      </mat-error>
     </mat-form-field>
 
     <!-- Botón -->
