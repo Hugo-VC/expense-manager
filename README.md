@@ -147,15 +147,3 @@ sh ./mvnw -DskipTests package
 ```
 
 La prueba de contexto de Spring de la suite completa requiere variables de entorno válidas y una base de datos PostgreSQL accesible.
-
-## Seguridad y consideraciones
-
-- Las contraseñas nuevas usan bcrypt. Las contraseñas antiguas en MD5 o texto plano se migran al iniciar sesión correctamente; las cuentas que no vuelvan a entrar conservan su formato anterior. Una contraseña antigua de más de 72 bytes o una contraseña en texto plano de 32 caracteres hexadecimales necesita gestión manual, ya que el formato antiguo es ambiguo o excede el límite de bcrypt.
-- Si una instalación anterior estuvo expuesta, considera comprometidas sus contraseñas y sus tokens: solicita el cambio de contraseña a todos los usuarios y rota `JWT_SECRET_KEY`. La migración automática no invalida una contraseña ya conocida por terceros.
-- Las contraseñas nuevas deben tener al menos 8 caracteres y hasta 72 bytes en UTF-8. Las transacciones se consultan y modifican según el usuario autenticado; las respuestas no incluyen la entidad de usuario ni su contraseña.
-- El token se guarda en `localStorage` y sigue siendo válido hasta su caducidad aunque se cambie la contraseña.
-- Nginx limita los intentos de registro e inicio de sesión según la dirección del cliente que recibe.
-- Revisa las dependencias con `npm audit`: ExcelJS mantiene dependencias transitivas con avisos de seguridad sin una actualización automática compatible. No se recomienda usar `npm audit fix --force` sin evaluar sus cambios incompatibles.
-- `spring.jpa.hibernate.ddl-auto=update` no sustituye un sistema de migraciones ni una estrategia de copias de seguridad.
-
-La configuración incluida está orientada al uso local y no está preparada para producción: requeriría, entre otras medidas, HTTPS, una estrategia de sesiones y revocación, protección de la infraestructura y una revisión de seguridad adicional.
